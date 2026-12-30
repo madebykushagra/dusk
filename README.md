@@ -18,7 +18,7 @@ To resize the panel, drag an edge or corner, or hold Ctrl and scroll.
 
 Turn off "Start with Windows", choose Quit, then delete the folder and `%APPDATA%\Dusk`.
 
-## Building it yourself
+## For developers
 
 Double-click `build.bat`. It uses the C# compiler that already comes with Windows, so there is nothing to install. If the app is running, quit it first.
 
