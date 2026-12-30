@@ -1,0 +1,27 @@
+name: Release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        shell: cmd
+        run: |
+          "%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /codepage:65001 /target:winexe /optimize+ /win32icon:dusk.ico /out:Dusk.exe /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll Dusk.cs
+      - name: Publish release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.3 >/dev/null 2>&1; then
+            gh release upload v1.3 Dusk.exe --clobber
+          else
+            gh release create v1.3 Dusk.exe --title "Dusk 1.3" --notes "Made by Kushagra"
+          fi
