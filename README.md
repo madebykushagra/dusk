@@ -2,6 +2,10 @@
 
 Puts your PC on a sleep timer, or keeps it awake when you need it to stay on.
 
+## Download
+
+[Get the latest version](https://github.com/madebykushagra/dusk/releases/latest). Windows may warn that the app is unrecognised because it isn't code-signed: choose **More info**, then **Run anyway**.
+
 ## Using it
 
 1. Keep `Dusk.exe` in a folder you won't delete, such as `Documents\Dusk`.
